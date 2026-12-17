@@ -9,7 +9,6 @@ Complete pipeline لتطبيق YOLOv8 على 3 datasets لأورام الثدي:
 - **BUIID** (Breast Ultrasound Image Database)
 - **BrEaST** (BrEaST Dataset)
 
-يدعم: Detection + Segmentation مع سيناريوهين للتقييم.
 
 ---
 
@@ -26,12 +25,12 @@ pip install ultralytics opencv-python scikit-learn numpy
 ```
 yolo_breast_ultrasound/
 │
-├── 01_prepare_datasets.py   ← تحضير البيانات وتحويل الـ masks
-├── 02_train.py              ← التدريب (كل dataset + combined)
-├── 03_evaluate.py           ← التقييم (internal + cross-dataset)
-├── 04_inference.py          ← التنبؤ على صور جديدة
+├── 01_prepare_datasets.py  
+├── 02_train.py              
+├── 03_evaluate.py          
+├── 04_inference.py         
 │
-├── yolo_data/               ← يُنشأ من السكريبت 1
+├── yolo_data/               
 │   ├── detection/
 │   │   ├── busi/ buiid/ breast/ combined/
 │   │   │   └── train/ val/ test/ → images/ + labels/
@@ -43,11 +42,11 @@ yolo_breast_ultrasound/
 │       ├── breast_det.yaml, breast_seg.yaml
 │       └── combined_det.yaml, combined_seg.yaml
 │
-├── yolo_runs/               ← يُنشأ من التدريب
+├── yolo_runs/               ←   
 │   └── {scenario}_ep100/
 │       └── weights/best.pt
 │
-└── yolo_results/            ← يُنشأ من التقييم
+└── yolo_results/            ←   
     ├── all_results.json
     └── all_results.csv
 ```
@@ -56,17 +55,10 @@ yolo_breast_ultrasound/
 
 ## Usage
 
-### 1. تحضير البيانات
+#
 ```bash
-# عدّل مسارات datasets في 01_prepare_datasets.py أولاً
 python 01_prepare_datasets.py
 ```
-
-**مخرجات السكريبت:**
-- تقسيم تلقائي: 70% train / 15% val / 15% test
-- تحويل masks → bounding boxes (detection)
-- تحويل masks → polygons (segmentation)
-- إنشاء ملفات YAML لكل scenario
 
 ---
 
@@ -75,7 +67,6 @@ python 01_prepare_datasets.py
 python 02_train.py
 ```
 
-**الـ scenarios التي يدربها:**
 
 | Scenario       | Task        | Description                    |
 |----------------|-------------|--------------------------------|
@@ -96,13 +87,9 @@ python 03_evaluate.py
 ```
 
 **Scenario A — Internal Test:**
-كل نموذج يُختبر على test set نفس الـ dataset اللي تدرب عليه.
 
 **Scenario B — Cross-Dataset (Independent):**
-نموذج مدرب على dataset A يُختبر على test set من dataset B.
-يشمل أيضاً: نموذج combined يُختبر على كل dataset منفردة.
 
-**مثال على النتائج:**
 ```
 [DETECTION]
 Scenario   Train→Test             mAP50  mAP50-95       P       R
@@ -113,9 +100,7 @@ Cross      combined→busi         0.8050    0.6400  0.8700  0.7800
 
 ---
 
-### 4. التنبؤ على صور جديدة
 ```bash
-# ضع الصور في inference_input/
 python 04_inference.py
 ```
 
